@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+    <link rel="stylesheet" href="styles.css">
+    <title>Frontend Mentor | Contact form</title>
+
+    <style>
+       
+    </style>
+</head>
+<body>
+    <div id="edjett">
+    <div id="success-message" class="success-message">
+            ✓Message sent ! <br>
+            Thank for completing this form. We'll be in touch soon.
+    </div>
+    <div id="container" >
+        <h2>Contact Us</h2>
+        <div id="information">
+            <div>
+                <label for="nom">First Name *</label>
+                <div>
+                    <input type="text" name="nom" id="nom" required>
+                    <p id="erreur-nom" style="color: red; font-size: 15px;"></p>
+                </div>
+            </div>
+            <div>
+                <label for="prenom">Last Name *</label>
+                <div>
+                    <input type="text" name="prenom" required id="prenom">
+                    <p id="erreur-prenom" style="color: red; font-size: 15px;"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="info-mail">
+            <label for="Email">Email Adress *</label>
+            <div>
+                <input type="text" name="email" id="email" required>
+                <p id="erreur-mail" style="color: red; font-size: 15px;"></p>
+            </div>
+        </div>
+
+        <div id="info-choix">
+            <label for="">Query Type *</label>
+            <div  id="yo" >
+                <div id="general" >
+                    <input type="radio" id="general-enquiry" name="choix" value="general-enquiry">
+                    <label for="general enquiry">General Enquiry</label>
+                </div>
+                <div id="support" >
+                    <input type="radio" id="support-request" name="choix" value="support-request">
+                    <label for="support request">Support Request</label>
+                </div>
+            </div>
+            <p id="erreur-choix" style="color: red; font-size: 15px;"></p> 
+        </div>
+
+        <div id="info-message">
+            <label for="message">Message *</label>
+            <div>
+                <input type="text" name="message" id="message" required>
+                <p id="erreur-message" style="color: red; font-size: 15px;"></p>
+            </div>
+        </div>
+
+        <div id="cocher">
+            <input type="checkbox" id="checkbox" required>
+            <label for="text">I consent to being contacted by the team *</label>
+            <p id="erreur-box" style="color: red; font-size: 15px;"></p>
+        </div>
+
+        <div id="bouton">
+            <button id="botton" type="submit">Submit</button>
+        </div>
+
+        
+
+        <div class="attribution">
+            Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+            Coded by <a href="#">Your Name Here</a>.
+          </div>
+    </div>
+    </div>
+    
+
+    <script>
+        const Boutton = document.getElementById("botton");
+        const MonNom = document.getElementById("nom");
+        const ErreurNom = document.getElementById("erreur-nom");
+        const MonPrenom = document.getElementById("prenom");
+        const ErreurPrenom = document.getElementById("erreur-prenom");
+        const MonEmail = document.getElementById("email");
+        const ErreurMail = document.getElementById("erreur-mail");
+        const MonEnquiry = document.getElementById("general-enquiry");
+        const MonResquest = document.getElementById("support-request");
+        const ErreurChoix = document.getElementById("erreur-choix");
+        const MonMessage = document.getElementById("message");
+        const ErreurMessage = document.getElementById("erreur-message");
+        const MonCheckbox = document.getElementById("checkbox");
+        const ErreurBox = document.getElementById("erreur-box");
+        const SuccessMessage = document.getElementById("success-message");
+
+        Boutton.addEventListener('click', (event) =>{
+            event.preventDefault();
+            let isValid = true;
+
+            const BELLO1 = MonNom.value;
+            const BELLO2 = MonPrenom.value; 
+            const BELLO3 = MonEmail.value; 
+            const BELLO4 = MonEnquiry.value; 
+            const BELLO5 = MonResquest.value; 
+            const BELLO6 = MonMessage.value; 
+            const BELLO7 = MonCheckbox.value;
+
+            if(BELLO1 === "" ||  BELLO2 === "" || BELLO3 === "" || BELLO4 === ""|| BELLO5 === "" || BELLO6 === "" || BELLO7 === "" ){
+                ErreurNom.textContent = "This field is required";
+                MonNom.classList.add("error-border");
+                 isValid = false;
+                ErreurPrenom.textContent = "This field is required";
+                MonPrenom.classList.add("error-border");
+                 isValid = false;
+                ErreurMail.textContent = "Please enter a valid email adress";
+                MonEmail.classList.add("error-border");
+                 isValid = false;
+                ErreurChoix.textContent = "Please select a query type";
+                ErreurMessage.textContent = "This field is required";
+                MonMessage.classList.add("error-border");
+                 isValid = false;
+                ErreurBox.textContent = "To submit this form, please consent to being contacted";
+                MonCheckbox.classList.add("error-border");
+                 isValid = false;
+                
+            }
+
+            if (isValid) {
+                SuccessMessage.style.display = "block";
+                // Ici, vous pouvez ajouter le code pour envoyer les données du formulaire à un serveur
+            }
+        });
+
+        function Effacer (inputElement, errorElement) {
+            inputElement.addEventListener('input', () => {
+            if (inputElement.value !== "") {
+                errorElement.textContent = "";
+                inputElement.classList.remove("error-border");
+            }
+        });
+        }
+
+        Effacer(MonNom, ErreurNom);
+        Effacer(MonPrenom, ErreurPrenom);
+        Effacer(MonEmail, ErreurMail);
+        Effacer(MonMessage, ErreurMessage);
+        
+
+        MonCheckbox.addEventListener('change', (event) => {
+         event.preventDefault();
+        if (MonCheckbox.checked) {
+            ErreurBox.textContent = "";
+            MonCheckbox.classList.remove("error-border");
+        }
+        });
+
+
+
+
+        //POUR LES CHOIX//
+        const GeneralDiv = document.getElementById('general');
+        const SupportDiv = document.getElementById('support');
+        const MessageGeneral = document.getElementById('general-enquiry');
+        const MessageSupport = document.getElementById('support-request');
+
+        function Selection (){
+            if(MessageGeneral.checked){
+                GeneralDiv.classList.add('choisir');
+                SupportDiv.classList.remove('choisir');
+            }else if(MessageSupport.checked){
+                SupportDiv.classList.add('choisir');
+                GeneralDiv.classList.remove('choisir');
+            }
+        }
+
+        MessageGeneral.addEventListener('change', Selection);
+        MessageSupport.addEventListener('change', Selection);
+    </script>
+    
+</body>
+</html>
